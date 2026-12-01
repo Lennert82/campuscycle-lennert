@@ -62,13 +62,7 @@ export const Bookings: CollectionConfig = {
     // W6: the repairs the user ticked in the booking form. Many repairs per booking, and a repair is in
     // many bookings (a many-to-many). Not required: a booking without a repair is fine, and the
     // bookings already on the live site have none. The other side is the join on repairs.
-    {
-      admin: { description: 'The repairs this user asked for. Leave empty when none was ticked.' },
-      name: 'repairs',
-      type: 'relationship',
-      relationTo: 'repairs',
-      hasMany: true,
-    },
+    { name: 'repairs', type: 'relationship', relationTo: 'repairs', hasMany: true },
 
     // The optional members' area (src/lib/membersArea.ts): the member who was logged in when they
     // booked. Only the booking form's server code fills it in, from the log-in cookie, never from what
